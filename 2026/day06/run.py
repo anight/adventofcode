@@ -20,12 +20,8 @@ for a, lst in load_data('input.txt'):
 G_ = G.copy()
 
 while len(G_.nodes) > 1:
-	to_remove = set()
-	for n in G_.nodes:
-		if 4 > len(list(G_.neighbors(n))):
-			to_remove.add(n)
-	for n in to_remove:
-		G_.remove_node(n)
+	to_remove = set( n for n in G_.nodes if 4 > len(list(G_.neighbors(n))) )
+	G_.remove_nodes_from(to_remove)
 
 print(next(iter(G_.nodes)))
 
@@ -35,11 +31,7 @@ p1 = (47, 30)
 p2 = (29, 59)
 p3 = (56, 35)
 
-corners = []
-
-for n in G.nodes:
-	if 2 == len(list(G.neighbors(n))):
-		corners.append(n)
+corners = [ n for n in G.nodes if 2 == len(list(G.neighbors(n))) ]
 
 def dist(a, b):
 	return len(nx.shortest_path(G, a, b)) - 1
